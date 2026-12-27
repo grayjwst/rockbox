@@ -67,21 +67,14 @@ enum plugin_status plugin_start(const void *parameter)
         rb->lcd_set_background(LCD_BLACK);
         rb->lcd_set_foreground(LCD_WHITE);
 
-        for (int i = 0; i < 3; i++)
-        {
-        cactus_small[i].x = cactus_small[i].x - scroll_speed;
-        }
-
         ground_x = ground_x - scroll_speed; // ground math
         ground_x2 = ground_x2 - scroll_speed;
 
-        if (ground_x <= -ground_width)
-        {
+        if (ground_x <= -ground_width) {
             ground_x = ground_x2 + ground_width;
         }
 
-        if (ground_x2 <= -ground_width)
-        {
+        if (ground_x2 <= -ground_width) {
             ground_x2 = ground_x + ground_width;
         }
 
@@ -140,6 +133,7 @@ enum plugin_status plugin_start(const void *parameter)
                 clouds[i].frameW,
                 clouds[i].frameH
             );
+            cactus_small[i].x = cactus_small[i].x - scroll_speed;
             rb->lcd_bitmap_transparent_part(
                 dino_run_sprite,
                 cactus_small[i].frameX,
